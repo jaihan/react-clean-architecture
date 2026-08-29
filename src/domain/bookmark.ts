@@ -9,11 +9,8 @@ export function addItem(bookmark: IBookmark, articles: IArticle): IBookmark {
 }
 
 export function removeItem(id: string, bookmark: IBookmark): IBookmark {
-  const objWithIdIndex = bookmark?.articles?.findIndex((obj) => obj.id === id);
-
-  if (objWithIdIndex > -1) {
-    bookmark?.articles?.splice(objWithIdIndex, 1);
-  }
-
-  return bookmark;
+  return {
+    ...bookmark,
+    articles: bookmark?.articles?.filter((article) => article.id !== id),
+  };
 }
